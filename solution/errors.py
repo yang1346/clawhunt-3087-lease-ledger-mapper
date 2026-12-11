@@ -142,6 +142,7 @@ class ImportErrorCode(IntEnum):
         """
         class _Empty(dict):
             def __missing__(self, key: str) -> str:  # noqa: D401 - dict protocol
+                """Replace an unknown template field with an empty string."""
                 return ""
 
         return self.message.format_map(_Empty(context))
@@ -284,6 +285,7 @@ class ImportIssue:
     severity: Severity = Severity.ERROR
 
     def __post_init__(self) -> None:
+        """Validate the code type and the 1-based row number."""
         if not isinstance(self.code, ImportErrorCode):
             raise TypeError(f"code must be an ImportErrorCode, got {type(self.code)!r}")
         if self.row is not None and not isinstance(self.row, int):
@@ -356,6 +358,7 @@ class IssueCollector:
     __slots__ = ("_issues", "_index")
 
     def __init__(self, issues: Iterable[ImportIssue] | None = None) -> None:
+        """Seed the collector, optionally from existing issues."""
         self._issues: list[ImportIssue] = []
         self._index: dict[tuple[int | None, str | None, ImportErrorCode], ImportIssue] = {}
         if issues:
@@ -427,12 +430,15 @@ class IssueCollector:
         return sorted(self._issues, key=lambda issue: issue.sort_key)
 
     def __len__(self) -> int:
+        """Number of stored issues."""
         return len(self._issues)
 
     def __iter__(self) -> Iterator[ImportIssue]:
+        """Iterate stored issues in insertion order."""
         return iter(self._issues)
 
     def __contains__(self, code: ImportErrorCode) -> bool:
+        """``True`` when at least one stored issue uses ``code``."""
         return any(issue.code is code for issue in self._issues)
 
     def count(self, code: ImportErrorCode) -> int:

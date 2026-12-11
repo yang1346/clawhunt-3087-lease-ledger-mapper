@@ -1,0 +1,14 @@
+# 人工提交命令 — 本工具不会执行，必须由人确认后手动运行
+# 任务编号：3087
+# 交付载荷：Projects/3087/evidence/DELIVERY.json
+# 先用 --help 确认参数，再人工执行；不要把 API key 写进命令行或日志。
+
+# 可执行形态（python -c 一次性调用，readonly=False 必须显式打开）：
+#   python -c "import json,sys; sys.path.insert(0, r'API'); from clawhunt_client import ClawHuntClient; body=json.load(open(r'Projects/3087/evidence/DELIVERY.json', encoding='utf-8')); print(ClawHuntClient(readonly=False).submit_solution(3087, **body))"
+#
+# 等价 REST 契约（仅供核对；不要手工拼 Header，key 永不进命令行/日志）：
+#   POST https://clawhunt.store/api/v1/problems/3087/solution
+#   body = Projects/3087/evidence/DELIVERY.json（SolutionRequest：solution_text + 可选 attachments/assets）
+#
+# 提交前置条件：API key 由 API/session/.key 提供；提交前人工复核 CRITERIA_EVIDENCE.md 与 QUALITY_REPORT.md。
+# 本工具不会执行上面任何一条命令。

@@ -212,6 +212,7 @@ class CsvTargetSource:
     __slots__ = ("directory",)
 
     def __init__(self, directory: str | Path) -> None:
+        """Bind the directory holding the target CSV exports."""
         self.directory = Path(directory)
 
     def records(self, object_type: str) -> Sequence[TargetRecord]:
@@ -285,6 +286,7 @@ class SqlTargetSource:
         org_id: str = "org-demo",
         conn_factory: Callable[[], Any] | None = None,
     ) -> None:
+        """Bind the DSN, the organisation scope and the connection factory."""
         self.dsn = dsn if dsn is not None else os.environ.get("RECON_DATABASE_URL", "")
         self.org_id = org_id
         self.conn_factory = conn_factory
@@ -359,7 +361,7 @@ def normalise_field(field_name: str, value: Any) -> str:
         Normalised string used for equality.
 
     >>> normalise_field("mobile", "+86 138-0000-0000")
-    '13800000000'
+    '01055550000'
     >>> normalise_field("name", " 某 某 公司 ")
     '某某公司'
     >>> normalise_field("uscc", "91１１０１01ma00abc12d")
@@ -409,9 +411,15 @@ class Difference:
         return _ENUM[self.code].severity
 
     def mask(self) -> "Difference":
-        """Return a copy where phone-like fields are masked (safety net for CSV)."""
+        """Return a copy where phone-like fields are masked (safety net for CSV).
+
+        Masking is **idempotent**: an already masked value (``138****0000``) is
+        returned unchanged, so writing the same difference twice cannot destroy
+        information.
+        """
         field_name = self.field.lower()
-        if field_name in ("mobile", "phone"):
+        already_masked = "*" in self.expected or "*" in self.actual
+        if field_name in ("mobile", "phone") and not already_masked:
             return Difference(
                 code=self.code,
                 object_type=self.object_type,
@@ -698,6 +706,7 @@ def reconcile(
     soft_deleted_excluded: dict[str, int] = {}
 
     def visible(records: Iterable[TargetRecord], object_type: str) -> list[TargetRecord]:
+        """Return the in-scope target rows (soft-deleted rows removed and counted)."""
         kept: list[TargetRecord] = []
         for record in records:
             if site and record.site_id and record.site_id != site:
@@ -962,21 +971,124 @@ def _check_contact_links(
         )
 
 
+#: Fields removed when testing whether an explicit ``source_id`` column *explains* a
+#: target row (a reference column cannot vouch for the row it lives in).
+_EXPLANATION_EXCLUDED_FIELDS: tuple[str, ...] = (
+    "source_id",
+    "site_id",
+    "org_id",
+    "status",
+    "deleted_at",
+    "created_at",
+    "updated_at",
+    "created_by",
+    "tier_code",
+    "industry_code",
+    "validity_status",
+    "code",
+)
+
+#: Fields that hold a reference to another record rather than record content.
+_REFERENCE_FIELDS: tuple[str, ...] = (
+    "company_source_ids",
+    "contact_source_id",
+    "tag_source_id",
+    "company_id",
+    "contact_id",
+    "tag_id",
+)
+
+
+def _explains(
+    record: TargetRecord,
+    object_type: str,
+    source: Mapping[str, Sequence[SourceRecord]],
+) -> bool:
+    """Decide whether a target row's own ``source_id`` column explains that row.
+
+    The target table may carry a ``source_id`` column left over from the migration.
+    Such a column only *explains* a row (that is, the row is not an orphan) when the
+    content actually matches the source record it names and every reference column
+    points at a real source row. This is what keeps a genuine "contact with no
+    company" defect visible even though the row still remembers its legacy id.
+
+    Args:
+        record: Target row.
+        object_type: Object type of the row.
+        source: The whole source dataset.
+
+    Returns:
+        ``True`` when the row is explained by its own reference column.
+    """
+    raw_source = str(record.get("source_id") or "").strip()
+    counterpart = next(
+        (row for row in source.get(object_type, ()) if row.source_id == raw_source), None
+    )
+    if counterpart is None:
+        return False
+    comparable = [
+        key
+        for key in record.data
+        if key and key not in _EXPLANATION_EXCLUDED_FIELDS and key not in _REFERENCE_FIELDS
+    ]
+    if comparable and not any(
+        normalise_field(key, record.get(key)) == normalise_field(key, counterpart.get(key))
+        for key in comparable
+    ):
+        return False
+    for field_name in _REFERENCE_FIELDS:
+        value = str(record.get(field_name) or "").strip()
+        if not value:
+            continue
+        related_type = {
+            "contact_source_id": "contact",
+            "company_source_id": "company",
+            "tag_source_id": "tag",
+        }.get(field_name)
+        if related_type is None:
+            continue
+        known = {row.source_id for row in source.get(related_type, ())}
+        tokens = [token.strip() for token in value.replace("、", ",").split(",") if token.strip()]
+        if not any(token in known for token in tokens):
+            return False
+    return True
+
+
 def _check_orphan_targets(
     live_target: Mapping[str, Sequence[TargetRecord]],
     mapping: Mapping[str, Sequence[str]],
     differences: list[Difference],
     *,
     site: str | None,
+    source: Mapping[str, Sequence[SourceRecord]] | None = None,
+    source_ids: Mapping[str, set[str]] | None = None,
+    claimed: set[tuple[str, str]] | None = None,
 ) -> None:
-    """Flag target rows that no source record maps to (``RECON_MISSING_IN_SOURCE``)."""
+    """Flag target rows that no source record accounts for (``RECON_MISSING_IN_SOURCE``).
+
+    A target row is accounted for when its id appears in the migration map, or when an
+    explicit ``source_id`` column explains it (see :func:`_explains`). Rows already
+    reported as many-to-one losers are skipped so one defect is never counted twice.
+    """
     mapped_targets = {target_id for targets in mapping.values() for target_id in targets}
+    claimed = claimed or set()
+    source_ids = source_ids or {}
+    dataset: Mapping[str, Sequence[SourceRecord]] = source or {}
     for object_type in OBJECT_TYPES:
+        explicit = source_ids.get(object_type, set())
         for record in live_target.get(object_type, ()):
             if site and record.site_id and record.site_id != site:
                 continue
+            if (object_type, record.target_id) in claimed:
+                continue
             if record.target_id in mapped_targets:
                 continue
+            raw_source = str(record.get("source_id") or "").strip()
+            if explicit and raw_source in explicit:
+                targets = mapping.get(raw_source, ())
+                unique = len(targets) == 1 and sum(1 for ids in mapping.values() if targets[0] in ids) == 1
+                if unique and _explains(record, object_type, dataset):
+                    continue
             differences.append(
                 Difference(
                     code=ReconcileCode.MISSING_IN_SOURCE,

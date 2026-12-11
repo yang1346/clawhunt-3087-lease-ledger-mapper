@@ -1,0 +1,405 @@
+{
+  "ticket": "3087",
+  "source_file": "lease_ledger_sample.csv",
+  "row_count": 40,
+  "prerequisite": {
+    "committed_batch_present": true,
+    "message_when_missing": "PREREQUISITE_MISSING"
+  },
+  "rows": [
+    {
+      "row": 1,
+      "raw_unit_code": "3楼A5",
+      "unit_code": "F03-A005",
+      "area_sqm_x100": "8800",
+      "derived_monthly_rent_fen": "",
+      "rent_formula": "",
+      "intended_issues": []
+    },
+    {
+      "row": 2,
+      "raw_unit_code": "3F-A06",
+      "unit_code": "F03-A006",
+      "area_sqm_x100": "4550",
+      "derived_monthly_rent_fen": "249113",
+      "rent_formula": "180.0 × 45.5 × 365 ÷ 12",
+      "intended_issues": []
+    },
+    {
+      "row": 3,
+      "raw_unit_code": "三层A05",
+      "unit_code": "F03-A005",
+      "area_sqm_x100": "1200",
+      "derived_monthly_rent_fen": "120000",
+      "rent_formula": "120000 × 1",
+      "intended_issues": [
+        "DUPLICATE_KEY"
+      ],
+      "intended_note": "单元编号 三层A05 与第 1 行规范化后同为 F03-A005"
+    },
+    {
+      "row": 4,
+      "raw_unit_code": "3楼A7",
+      "unit_code": "F03-A007",
+      "area_sqm_x100": "1200",
+      "derived_monthly_rent_fen": "120000",
+      "rent_formula": "120000 × 1",
+      "intended_issues": []
+    },
+    {
+      "row": 5,
+      "raw_unit_code": "负一层B1",
+      "unit_code": "B01-B001",
+      "area_sqm_x100": "6000",
+      "derived_monthly_rent_fen": "",
+      "rent_formula": "",
+      "intended_issues": [
+        "DATE_ORDER_INVALID"
+      ],
+      "intended_note": "退租日期 2026-05-31 早于到期日但没有问题？—— 无：本行正常"
+    },
+    {
+      "row": 6,
+      "raw_unit_code": "B1层B2",
+      "unit_code": "B01-B002",
+      "area_sqm_x100": "3000",
+      "derived_monthly_rent_fen": "45625",
+      "rent_formula": "50.0 × 30 × 365 ÷ 12",
+      "intended_issues": []
+    },
+    {
+      "row": 7,
+      "raw_unit_code": "5楼B12",
+      "unit_code": "F05-B012",
+      "area_sqm_x100": "12050",
+      "derived_monthly_rent_fen": "806346",
+      "rent_formula": "220.0 × 120.5 × 365 ÷ 12",
+      "intended_issues": []
+    },
+    {
+      "row": 8,
+      "raw_unit_code": "5楼B13",
+      "unit_code": "F05-B013",
+      "area_sqm_x100": "12000",
+      "derived_monthly_rent_fen": "803000",
+      "rent_formula": "220.0 × 120 × 365 ÷ 12",
+      "intended_issues": [
+        "RENT_INCONSISTENT"
+      ],
+      "intended_note": "单价推算 79410 分与填报 8000 分相差过大"
+    },
+    {
+      "row": 9,
+      "raw_unit_code": "8楼C3",
+      "unit_code": "F08-C003",
+      "area_sqm_x100": "4000",
+      "derived_monthly_rent_fen": "",
+      "rent_formula": "",
+      "intended_issues": []
+    },
+    {
+      "row": 10,
+      "raw_unit_code": "2楼D1",
+      "unit_code": "F02-D001",
+      "area_sqm_x100": "990",
+      "derived_monthly_rent_fen": "90000",
+      "rent_formula": "90000 × 1",
+      "intended_issues": []
+    },
+    {
+      "row": 11,
+      "raw_unit_code": "2楼D2",
+      "unit_code": "F02-D002",
+      "area_sqm_x100": "990",
+      "derived_monthly_rent_fen": "",
+      "rent_formula": "",
+      "intended_issues": [
+        "MOVED_OUT_DATE_MISSING"
+      ],
+      "intended_note": "已退租但缺退租日期"
+    },
+    {
+      "row": 12,
+      "raw_unit_code": "6楼E1",
+      "unit_code": "F06-E001",
+      "area_sqm_x100": "1200",
+      "derived_monthly_rent_fen": "",
+      "rent_formula": "",
+      "intended_issues": [
+        "CONTRACT_UNMATCHED"
+      ],
+      "intended_note": "合同编号 HT-2026-9999 不在合同台账"
+    },
+    {
+      "row": 13,
+      "raw_unit_code": "6楼E2",
+      "unit_code": "F06-E002",
+      "area_sqm_x100": "1200",
+      "derived_monthly_rent_fen": "",
+      "rent_formula": "",
+      "intended_issues": [
+        "LEASE_CONTRACT_COMPANY_MISMATCH"
+      ],
+      "intended_note": "承租企业星海科技，合同 HT-2026-0002 的签约主体是远山文化"
+    },
+    {
+      "row": 14,
+      "raw_unit_code": "7楼F1",
+      "unit_code": "F07-F001",
+      "area_sqm_x100": "0",
+      "derived_monthly_rent_fen": "",
+      "rent_formula": "",
+      "intended_issues": [
+        "AREA_OUT_OF_RANGE"
+      ],
+      "intended_note": "面积为 0，超出 (0, 5000]"
+    },
+    {
+      "row": 15,
+      "raw_unit_code": "7楼F2",
+      "unit_code": "F07-F002",
+      "area_sqm_x100": "520000",
+      "derived_monthly_rent_fen": "",
+      "rent_formula": "",
+      "intended_issues": [
+        "AREA_OUT_OF_RANGE"
+      ],
+      "intended_note": "面积 5200 平方米，超出 (0, 5000]"
+    },
+    {
+      "row": 16,
+      "raw_unit_code": "奇怪写法XYZ",
+      "unit_code": "",
+      "area_sqm_x100": "5000",
+      "derived_monthly_rent_fen": "",
+      "rent_formula": "",
+      "intended_issues": [
+        "UNIT_CODE_INVALID"
+      ],
+      "intended_note": "「奇怪写法XYZ」无法规范化为标准单元编码"
+    },
+    {
+      "row": 17,
+      "raw_unit_code": "9楼G1",
+      "unit_code": "F09-G001",
+      "area_sqm_x100": "20025",
+      "derived_monthly_rent_fen": "913641",
+      "rent_formula": "150.0 × 200.25 × 365 ÷ 12",
+      "intended_issues": []
+    },
+    {
+      "row": 18,
+      "raw_unit_code": "9楼G2",
+      "unit_code": "F09-G002",
+      "area_sqm_x100": "20000",
+      "derived_monthly_rent_fen": "912500",
+      "rent_formula": "150.0 × 200 × 365 ÷ 12",
+      "intended_issues": [],
+      "intended_note": "单价推算 91282 分与填报 91250 分相差 32 分 ≤ 100 分，不告警"
+    },
+    {
+      "row": 19,
+      "raw_unit_code": "10楼H1",
+      "unit_code": "F10-H001",
+      "area_sqm_x100": "1500",
+      "derived_monthly_rent_fen": "240000",
+      "rent_formula": "120000 × 2",
+      "intended_issues": []
+    },
+    {
+      "row": 20,
+      "raw_unit_code": "10楼H2",
+      "unit_code": "F10-H002",
+      "area_sqm_x100": "1500",
+      "derived_monthly_rent_fen": "240000",
+      "rent_formula": "120000 × 2",
+      "intended_issues": [
+        "RENT_INCONSISTENT"
+      ],
+      "intended_note": "单价推算 2400 分与填报 2600 分相差 200 分"
+    },
+    {
+      "row": 21,
+      "raw_unit_code": "11楼J1",
+      "unit_code": "F11-J001",
+      "area_sqm_x100": "8000",
+      "derived_monthly_rent_fen": "",
+      "rent_formula": "",
+      "intended_issues": []
+    },
+    {
+      "row": 22,
+      "raw_unit_code": "11楼J2",
+      "unit_code": "F11-J002",
+      "area_sqm_x100": "8000",
+      "derived_monthly_rent_fen": "",
+      "rent_formula": "",
+      "intended_issues": []
+    },
+    {
+      "row": 23,
+      "raw_unit_code": "12楼K1",
+      "unit_code": "F12-K001",
+      "area_sqm_x100": "4500",
+      "derived_monthly_rent_fen": "273750",
+      "rent_formula": "200 × 45 × 365 ÷ 12",
+      "intended_issues": []
+    },
+    {
+      "row": 24,
+      "raw_unit_code": "12楼K2",
+      "unit_code": "F12-K002",
+      "area_sqm_x100": "4500",
+      "derived_monthly_rent_fen": "",
+      "rent_formula": "",
+      "intended_issues": []
+    },
+    {
+      "row": 25,
+      "raw_unit_code": "12楼K3",
+      "unit_code": "F12-K003",
+      "area_sqm_x100": "6000",
+      "derived_monthly_rent_fen": "",
+      "rent_formula": "",
+      "intended_issues": []
+    },
+    {
+      "row": 26,
+      "raw_unit_code": "12楼K4",
+      "unit_code": "F12-K004",
+      "area_sqm_x100": "6000",
+      "derived_monthly_rent_fen": "",
+      "rent_formula": "",
+      "intended_issues": []
+    },
+    {
+      "row": 27,
+      "raw_unit_code": "13楼L1",
+      "unit_code": "F13-L001",
+      "area_sqm_x100": "1200",
+      "derived_monthly_rent_fen": "",
+      "rent_formula": "",
+      "intended_issues": []
+    },
+    {
+      "row": 28,
+      "raw_unit_code": "13楼L2",
+      "unit_code": "F13-L002",
+      "area_sqm_x100": "1200",
+      "derived_monthly_rent_fen": "",
+      "rent_formula": "",
+      "intended_issues": [
+        "MOVED_OUT_DATE_MISSING"
+      ],
+      "intended_note": "已退租但缺退租日期"
+    },
+    {
+      "row": 29,
+      "raw_unit_code": "14楼M1",
+      "unit_code": "F14-M001",
+      "area_sqm_x100": "3333",
+      "derived_monthly_rent_fen": "253447",
+      "rent_formula": "250.0 × 33.33 × 365 ÷ 12",
+      "intended_issues": []
+    },
+    {
+      "row": 30,
+      "raw_unit_code": "14楼M2",
+      "unit_code": "F14-M002",
+      "area_sqm_x100": "3333",
+      "derived_monthly_rent_fen": "",
+      "rent_formula": "",
+      "intended_issues": []
+    },
+    {
+      "row": 31,
+      "raw_unit_code": "15楼N1",
+      "unit_code": "F15-N001",
+      "area_sqm_x100": "10000",
+      "derived_monthly_rent_fen": "",
+      "rent_formula": "",
+      "intended_issues": []
+    },
+    {
+      "row": 32,
+      "raw_unit_code": "15楼N2",
+      "unit_code": "F15-N002",
+      "area_sqm_x100": "10000",
+      "derived_monthly_rent_fen": "",
+      "rent_formula": "",
+      "intended_issues": []
+    },
+    {
+      "row": 33,
+      "raw_unit_code": "16楼P1",
+      "unit_code": "F16-P001",
+      "area_sqm_x100": "5000",
+      "derived_monthly_rent_fen": "273750",
+      "rent_formula": "180.0 × 50 × 365 ÷ 12",
+      "intended_issues": []
+    },
+    {
+      "row": 34,
+      "raw_unit_code": "16楼P2",
+      "unit_code": "F16-P002",
+      "area_sqm_x100": "5000",
+      "derived_monthly_rent_fen": "273750",
+      "rent_formula": "180.0 × 50 × 365 ÷ 12",
+      "intended_issues": []
+    },
+    {
+      "row": 35,
+      "raw_unit_code": "17楼Q1",
+      "unit_code": "F17-Q001",
+      "area_sqm_x100": "800",
+      "derived_monthly_rent_fen": "80000",
+      "rent_formula": "80000 × 1",
+      "intended_issues": []
+    },
+    {
+      "row": 36,
+      "raw_unit_code": "17楼Q2",
+      "unit_code": "F17-Q002",
+      "area_sqm_x100": "800",
+      "derived_monthly_rent_fen": "80000",
+      "rent_formula": "80000 × 1",
+      "intended_issues": []
+    },
+    {
+      "row": 37,
+      "raw_unit_code": "18楼R1",
+      "unit_code": "F18-R001",
+      "area_sqm_x100": "7000",
+      "derived_monthly_rent_fen": "",
+      "rent_formula": "",
+      "intended_issues": []
+    },
+    {
+      "row": 38,
+      "raw_unit_code": "18楼R2",
+      "unit_code": "F18-R002",
+      "area_sqm_x100": "7000",
+      "derived_monthly_rent_fen": "",
+      "rent_formula": "",
+      "intended_issues": []
+    },
+    {
+      "row": 39,
+      "raw_unit_code": "19楼S1",
+      "unit_code": "F19-S001",
+      "area_sqm_x100": "2550",
+      "derived_monthly_rent_fen": "",
+      "rent_formula": "",
+      "intended_issues": []
+    },
+    {
+      "row": 40,
+      "raw_unit_code": "19楼S2",
+      "unit_code": "F19-S002",
+      "area_sqm_x100": "2550",
+      "derived_monthly_rent_fen": "",
+      "rent_formula": "",
+      "intended_issues": []
+    }
+  ]
+}

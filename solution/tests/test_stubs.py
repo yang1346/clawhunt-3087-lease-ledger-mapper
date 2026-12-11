@@ -84,8 +84,8 @@ class TestCompanyRepo:
 
 class TestStaffDirectory:
     def test_resolve_by_mobile(self) -> None:
-        staff = StaffDirectoryStub([StaffMember(id="u1", name="赵经理", mobile="13800000001")])
-        assert staff.resolve("别的名字", mobile="+86 138-0000-0001").id == "u1"
+        staff = StaffDirectoryStub([StaffMember(id="u1", name="赵经理", mobile="01055550001")])
+        assert staff.resolve("别的名字", mobile="+86 010-5555-0001").id == "u1"
 
     def test_unique_name_resolves(self) -> None:
         staff = StaffDirectoryStub([StaffMember(id="u1", name="赵经理")])

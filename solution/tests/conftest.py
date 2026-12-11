@@ -1,12 +1,20 @@
-"""Shared pytest fixtures for the mapper delivery kit.
+"""Shared pytest fixtures for order #3087.
 
 The suite runs against the **on-disk** artefacts (``aliases.yaml``,
-``unit_code_rules.yaml``, ``fixtures/``) — not in-memory copies — so a broken
-configuration file fails the tests instead of passing silently.
+``unit_code_rules.yaml``, ``fixtures/lease_ledger_3087/``) — not in-memory
+copies — so a broken configuration file fails the tests instead of passing
+silently.
+
+Scope note: this delivery is ticket **3087 only**. The shared kit also carries
+the 3076 (member roster) and 2957 (reconciliation) fixtures and their tests;
+those belong to different orders and are deliberately **not** shipped here
+(they contain other tickets' sample contacts and phone numbers). Only the lease
+ledger fixture below is wired up.
 """
 
 from __future__ import annotations
 
+import csv
 import json
 import sys
 from pathlib import Path
@@ -48,22 +56,8 @@ def fixtures_dir() -> Path:
 
 
 @pytest.fixture(scope="session")
-def roster_fixture() -> dict[str, Any]:
-    """3076 sample rows plus the hand-written expectation file."""
-    import csv
-
-    base = FIXTURES / "member_roster_3076"
-    with open(base / "member_roster_sample.csv", encoding="utf-8", newline="") as handle:
-        rows = list(csv.DictReader(handle))
-    expected = load_json(base / "member_roster_expected.json")
-    return {"rows": rows, "expected": expected, "base": base}
-
-
-@pytest.fixture(scope="session")
 def lease_fixture() -> dict[str, Any]:
     """3087 lease rows, company and contract masters plus expectations."""
-    import csv
-
     base = FIXTURES / "lease_ledger_3087"
     with open(base / "lease_ledger_sample.csv", encoding="utf-8", newline="") as handle:
         rows = list(csv.DictReader(handle))
@@ -79,26 +73,6 @@ def lease_fixture() -> dict[str, Any]:
         "expected": expected,
         "base": base,
     }
-
-
-@pytest.fixture(scope="session")
-def recon_fixture() -> dict[str, Any]:
-    """2957 clean + defect datasets with the migration map and expectations."""
-    from reconcile import read_mapping, read_source_dir, CsvTargetSource, OBJECT_TYPES
-
-    base = FIXTURES / "recon_2957"
-    payload: dict[str, Any] = {"base": base, "expected": load_json(base / "expected_answers.json")}
-    for scenario in ("clean", "defects"):
-        root = base / scenario
-        source = read_source_dir(root / "source")
-        target_source = CsvTargetSource(root / "target")
-        payload[scenario] = {
-            "source": source,
-            "target": {object_type: target_source.records(object_type) for object_type in OBJECT_TYPES},
-            "mapping": read_mapping(root / "mapping.csv"),
-            "root": root,
-        }
-    return payload
 
 
 @pytest.fixture()

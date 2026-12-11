@@ -210,8 +210,8 @@ def strip_country_code(phone: str) -> str:
     Returns:
         Digits only, without the country/trunk prefix.
 
-    >>> strip_country_code("+86 138-0000-0000")
-    '13800000000'
+    >>> strip_country_code("+86 010-5555-0000")
+    '01055550000'
     """
     digits = re.sub(r"[^0-9+]", "", fullwidth_to_halfwidth(phone))
     if digits.startswith("+"):
@@ -238,8 +238,8 @@ def normalize_phone(phone: object) -> str:
         Digits only. Mobile numbers return 11 digits; anything else returns the
         digit string with the trunk/leading ``0`` removed so formats compare equal.
 
-    >>> normalize_phone("+86 138 0000 0000")
-    '13800000000'
+    >>> normalize_phone("+86 010 5555 0000")
+    '01055550000'
     """
     if phone is None:
         return ""
@@ -265,8 +265,8 @@ def mask_phone(phone: object, *, keep_head: int = 3, keep_tail: int = 4) -> str:
     Returns:
         Masked string such as ``138****0000``.
 
-    >>> mask_phone("13800000000")
-    '138****0000'
+    >>> mask_phone("01055550000")
+    '010****0000'
     >>> mask_phone("1234")
     '****'
     """

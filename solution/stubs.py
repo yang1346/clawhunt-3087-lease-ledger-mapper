@@ -73,6 +73,7 @@ class _Store(Generic[T]):
     __slots__ = ("_items", "lookups", "saves")
 
     def __init__(self, records: Iterable[T] = (), *, key: str = "id") -> None:
+        """Bind the identity map and the look-up counters."""
         self._items: dict[str, T] = {}
         self.lookups = 0
         self.saves = 0
@@ -80,10 +81,12 @@ class _Store(Generic[T]):
             self.save(record, _key=key)
 
     def get(self, key: str) -> T | None:
+        """Return the stored record for ``key``, or ``None``."""
         self.lookups += 1
         return self._items.get(key)
 
     def save(self, record: T, *, _key: str = "id") -> T:
+        """Insert or replace one record (keyed by the record identity)."""
         identifier = getattr(record, _key)
         if identifier is None:
             raise ValueError(f"record must carry a {_key!r}")
@@ -92,12 +95,15 @@ class _Store(Generic[T]):
         return record
 
     def iter(self) -> Iterator[T]:
+        """Iterate stored records in insertion order."""
         return iter(list(self._items.values()))
 
     def __len__(self) -> int:
+        """Number of stored records."""
         return len(self._items)
 
     def find(self, predicate: Any) -> list[T]:
+        """Return every record matching ``predicate``."""
         return [record for record in self._items.values() if predicate(record)]
 
 
@@ -148,6 +154,7 @@ class CompanyRepoStub:
     __slots__ = ("_store", "include_deleted")
 
     def __init__(self, records: Iterable[Company] = (), *, include_deleted: bool = False) -> None:
+        """Seed the in-memory repository."""
         self._store = _Store[Company](records)
         self.include_deleted = include_deleted
 
@@ -165,6 +172,7 @@ class CompanyRepoStub:
         return self._store.iter()
 
     def __len__(self) -> int:
+        """Number of companies in the store (including soft-deleted rows)."""
         return len(self._store)
 
     # -- typed accessors ---------------------------------------------------
@@ -299,6 +307,7 @@ class StaffDirectoryStub:
     def __init__(
         self, records: Iterable[StaffMember] = (), *, allow_ambiguous_name: bool = False
     ) -> None:
+        """Seed the in-memory staff directory."""
         self._store = _Store[StaffMember](records)
         self.allow_ambiguous_name = allow_ambiguous_name
 
@@ -316,6 +325,7 @@ class StaffDirectoryStub:
         return self._store.iter()
 
     def __len__(self) -> int:
+        """Number of staff members in the store."""
         return len(self._store)
 
     def lookup_counts(self) -> dict[str, int]:
@@ -326,7 +336,7 @@ class StaffDirectoryStub:
     def find_by_mobile(self, mobile: object) -> StaffMember | None:
         """Find an active staff member by phone number (country code tolerated).
 
-        >>> staff = StaffDirectoryStub([StaffMember(id="u1", name="张三", mobile="13800000000")])
+        >>> staff = StaffDirectoryStub([StaffMember(id="u1", name="张三", mobile="01055550000")])
         >>> staff.find_by_mobile("+86 138-0000-0000").id
         'u1'
         """
@@ -436,6 +446,7 @@ class ContractLedgerStub:
     __slots__ = ("_store", "org_id")
 
     def __init__(self, records: Iterable[Contract] = (), *, org_id: str = "org-demo") -> None:
+        """Seed the in-memory contract ledger."""
         self._store = _Store[Contract](records, key="no")
         self.org_id = org_id
 
@@ -469,6 +480,7 @@ class ContractLedgerStub:
         return self._store.iter()
 
     def __len__(self) -> int:
+        """Number of contracts in the store."""
         return len(self._store)
 
     def lookup_counts(self) -> dict[str, int]:

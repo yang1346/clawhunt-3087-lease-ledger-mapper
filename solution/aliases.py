@@ -207,6 +207,7 @@ class AliasTable:
         normalize: bool = True,
         source_path: Path | str | None = None,
     ) -> None:
+        """Bind the group, its alias dictionary and the matching options."""
         self.group = group
         self.enums: dict[str, Any] = dict(enums or {})
         self._normalize = normalize
@@ -318,12 +319,15 @@ class AliasTable:
         return {target: self._aliases[target] for target in self._targets}
 
     def __len__(self) -> int:
+        """Number of target fields in the group."""
         return len(self._targets)
 
     def __contains__(self, target: str) -> bool:
+        """``True`` when ``target`` is a field of this group."""
         return target in self._aliases
 
     def __iter__(self) -> Iterator[str]:
+        """Iterate target field names in declaration order."""
         return iter(self._targets)
 
     def candidates(self, column: str) -> list[str]:

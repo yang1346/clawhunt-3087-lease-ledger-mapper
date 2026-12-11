@@ -209,10 +209,12 @@ class _Parser:
     """Recursive-descent parser over pre-tokenized ``(indent, text)`` lines."""
 
     def __init__(self, lines: list[tuple[int, str, int]]) -> None:
+        """Bind the tokenized lines and the cursor position."""
         self._lines = lines
         self._pos = 0
 
     def parse(self) -> Any:
+        """Parse the whole document and return its Python value."""
         if not self._lines:
             return None
         value = self._parse_block(self._lines[0][0])

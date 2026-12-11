@@ -21,8 +21,8 @@
       "raw_unit_code": "3F-A06",
       "unit_code": "F03-A006",
       "area_sqm_x100": "4550",
-      "derived_monthly_rent_fen": "2491",
-      "rent_formula": "1.8 × 45.5 × 365 ÷ 12",
+      "derived_monthly_rent_fen": "249113",
+      "rent_formula": "180.0 × 45.5 × 365 ÷ 12",
       "intended_issues": []
     },
     {
@@ -30,8 +30,8 @@
       "raw_unit_code": "三层A05",
       "unit_code": "F03-A005",
       "area_sqm_x100": "1200",
-      "derived_monthly_rent_fen": "1200",
-      "rent_formula": "1200 × 1",
+      "derived_monthly_rent_fen": "120000",
+      "rent_formula": "120000 × 1",
       "intended_issues": [
         "DUPLICATE_KEY"
       ],
@@ -42,8 +42,8 @@
       "raw_unit_code": "3楼A7",
       "unit_code": "F03-A007",
       "area_sqm_x100": "1200",
-      "derived_monthly_rent_fen": "1200",
-      "rent_formula": "1200 × 1",
+      "derived_monthly_rent_fen": "120000",
+      "rent_formula": "120000 × 1",
       "intended_issues": []
     },
     {
@@ -63,8 +63,8 @@
       "raw_unit_code": "B1层B2",
       "unit_code": "B01-B002",
       "area_sqm_x100": "3000",
-      "derived_monthly_rent_fen": "456",
-      "rent_formula": "0.5 × 30 × 365 ÷ 12",
+      "derived_monthly_rent_fen": "45625",
+      "rent_formula": "50.0 × 30 × 365 ÷ 12",
       "intended_issues": []
     },
     {
@@ -72,8 +72,8 @@
       "raw_unit_code": "5楼B12",
       "unit_code": "F05-B012",
       "area_sqm_x100": "12050",
-      "derived_monthly_rent_fen": "8063",
-      "rent_formula": "2.2 × 120.5 × 365 ÷ 12",
+      "derived_monthly_rent_fen": "806346",
+      "rent_formula": "220.0 × 120.5 × 365 ÷ 12",
       "intended_issues": []
     },
     {
@@ -81,8 +81,8 @@
       "raw_unit_code": "5楼B13",
       "unit_code": "F05-B013",
       "area_sqm_x100": "12000",
-      "derived_monthly_rent_fen": "8030",
-      "rent_formula": "2.2 × 120 × 365 ÷ 12",
+      "derived_monthly_rent_fen": "803000",
+      "rent_formula": "220.0 × 120 × 365 ÷ 12",
       "intended_issues": [
         "RENT_INCONSISTENT"
       ],
@@ -102,8 +102,8 @@
       "raw_unit_code": "2楼D1",
       "unit_code": "F02-D001",
       "area_sqm_x100": "990",
-      "derived_monthly_rent_fen": "900",
-      "rent_formula": "900 × 1",
+      "derived_monthly_rent_fen": "90000",
+      "rent_formula": "90000 × 1",
       "intended_issues": []
     },
     {
@@ -183,8 +183,8 @@
       "raw_unit_code": "9楼G1",
       "unit_code": "F09-G001",
       "area_sqm_x100": "20025",
-      "derived_monthly_rent_fen": "9136",
-      "rent_formula": "1.5 × 200.25 × 365 ÷ 12",
+      "derived_monthly_rent_fen": "913641",
+      "rent_formula": "150.0 × 200.25 × 365 ÷ 12",
       "intended_issues": []
     },
     {
@@ -192,8 +192,8 @@
       "raw_unit_code": "9楼G2",
       "unit_code": "F09-G002",
       "area_sqm_x100": "20000",
-      "derived_monthly_rent_fen": "9125",
-      "rent_formula": "1.5 × 200 × 365 ÷ 12",
+      "derived_monthly_rent_fen": "912500",
+      "rent_formula": "150.0 × 200 × 365 ÷ 12",
       "intended_issues": [],
       "intended_note": "单价推算 91282 分与填报 91250 分相差 32 分 ≤ 100 分，不告警"
     },
@@ -202,8 +202,8 @@
       "raw_unit_code": "10楼H1",
       "unit_code": "F10-H001",
       "area_sqm_x100": "1500",
-      "derived_monthly_rent_fen": "2400",
-      "rent_formula": "1200 × 2",
+      "derived_monthly_rent_fen": "240000",
+      "rent_formula": "120000 × 2",
       "intended_issues": []
     },
     {
@@ -211,8 +211,8 @@
       "raw_unit_code": "10楼H2",
       "unit_code": "F10-H002",
       "area_sqm_x100": "1500",
-      "derived_monthly_rent_fen": "2400",
-      "rent_formula": "1200 × 2",
+      "derived_monthly_rent_fen": "240000",
+      "rent_formula": "120000 × 2",
       "intended_issues": [
         "RENT_INCONSISTENT"
       ],
@@ -241,8 +241,8 @@
       "raw_unit_code": "12楼K1",
       "unit_code": "F12-K001",
       "area_sqm_x100": "4500",
-      "derived_monthly_rent_fen": "2738",
-      "rent_formula": "2 × 45 × 365 ÷ 12",
+      "derived_monthly_rent_fen": "273750",
+      "rent_formula": "200 × 45 × 365 ÷ 12",
       "intended_issues": []
     },
     {
@@ -298,8 +298,8 @@
       "raw_unit_code": "14楼M1",
       "unit_code": "F14-M001",
       "area_sqm_x100": "3333",
-      "derived_monthly_rent_fen": "2534",
-      "rent_formula": "2.5 × 33.33 × 365 ÷ 12",
+      "derived_monthly_rent_fen": "253447",
+      "rent_formula": "250.0 × 33.33 × 365 ÷ 12",
       "intended_issues": []
     },
     {
@@ -334,8 +334,8 @@
       "raw_unit_code": "16楼P1",
       "unit_code": "F16-P001",
       "area_sqm_x100": "5000",
-      "derived_monthly_rent_fen": "2738",
-      "rent_formula": "1.8 × 50 × 365 ÷ 12",
+      "derived_monthly_rent_fen": "273750",
+      "rent_formula": "180.0 × 50 × 365 ÷ 12",
       "intended_issues": []
     },
     {
@@ -343,8 +343,8 @@
       "raw_unit_code": "16楼P2",
       "unit_code": "F16-P002",
       "area_sqm_x100": "5000",
-      "derived_monthly_rent_fen": "2738",
-      "rent_formula": "1.8 × 50 × 365 ÷ 12",
+      "derived_monthly_rent_fen": "273750",
+      "rent_formula": "180.0 × 50 × 365 ÷ 12",
       "intended_issues": []
     },
     {
@@ -352,8 +352,8 @@
       "raw_unit_code": "17楼Q1",
       "unit_code": "F17-Q001",
       "area_sqm_x100": "800",
-      "derived_monthly_rent_fen": "800",
-      "rent_formula": "800 × 1",
+      "derived_monthly_rent_fen": "80000",
+      "rent_formula": "80000 × 1",
       "intended_issues": []
     },
     {
@@ -361,8 +361,8 @@
       "raw_unit_code": "17楼Q2",
       "unit_code": "F17-Q002",
       "area_sqm_x100": "800",
-      "derived_monthly_rent_fen": "800",
-      "rent_formula": "800 × 1",
+      "derived_monthly_rent_fen": "80000",
+      "rent_formula": "80000 × 1",
       "intended_issues": []
     },
     {

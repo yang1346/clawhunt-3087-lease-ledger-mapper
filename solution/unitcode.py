@@ -224,6 +224,7 @@ class UnitCodeRulesConfig:
     """
 
     def __init__(self, document: Mapping[str, Any] | None = None) -> None:
+        """Compile the rule document and apply the disabled-rule set."""
         if document is None:
             document = self.load_document()
         if not isinstance(document, Mapping):
@@ -403,6 +404,7 @@ class UnitCodeNormalizer:
         *,
         disabled_rules: Iterable[str] = (),
     ) -> None:
+        """Bind the rule list and the per-instance disabled rules."""
         self.config = config or UnitCodeRulesConfig.load()
         self._disabled = set(disabled_rules)
         unknown = self._disabled - {rule.name for rule in self.config.rules}

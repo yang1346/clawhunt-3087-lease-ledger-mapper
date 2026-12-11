@@ -1,19 +1,25 @@
-# 交付项目 — #3087 【S2-IMP-021】会员空间平台 · 租约台账映射器：空间单元编码、面积、租金与关联合同清洗
+# 交付项目 — #3087 【S2-IMP-021】会员空间平台 · 租约台账映射器
 
 - 交付族：`mapper_reconcile`（导入映射器 + 查重/对账（列别名 → 目标对象））
 - 套件来源：`Reusable_Tools/task_kits/mapper`
-- 脚手架生成时间（UTC）：`2026-12-11T17:46:20Z`
+- 目标对象：`lease`（`source_type=lease_ledger`）
+- 状态：`assembled`（门禁通过，验收 5/5）
 
 ## 1. 交付内容
 
 | 目录 / 文件 | 说明 |
 | --- | --- |
-| `src/p3087/` | 业务实现（本单代码写在这里） |
-| `tests/test_criteria.py` | pytest 用例；每条验收标准至少对应一个测试函数 |
-| `fixtures/` | 虚构样例数据与预期答案文件 |
-| `deliverable/` | 买家可见的交付树（README、产物、SHA256SUMS） |
-| `evidence/` | 真实执行证据：RUNLOG、质量门禁报告、验收标准→证据表、DELIVERY.json |
-| `solution/KIT_PROVENANCE.md` | 套件来源、提交号与逐文件哈希 |
+| `solution/lease_ledger_mapper.py` | **`LeaseLedgerMapper` 本体**：联合清洗、自然键去重、`preview()` 预演 |
+| `solution/unitcode.py` + `unit_code_rules.yaml` | 规则驱动的单元编码规范化 |
+| `solution/rent.py` | 面积解析 / 单价 → 月租金派生（Decimal） |
+| `solution/aliases.yaml` | 列名别名表（`lease_ledger` 组 + 枚举） |
+| `solution/errors.py` / `stubs.py` | 问题码收集器 / 企业与合同台账桩件 |
+| `solution/fixtures/lease_ledger_3087/` | 40 行虚构样例 + 企业 + 合同 + 手写预期答案 |
+| `solution/tests/` | 共享件单测（280 条） |
+| `tests/test_criteria_01..05.py` | 五条验收标准的证据（81 条） |
+| `deliverable/README.md` | **买家可见说明**：字段对照、租金公式、问题码表、已知差异 |
+| `HANDOFF.md` | 交接说明：请复核什么 + 唯一提交命令 |
+| `evidence/` | RUNLOG / QUALITY_REPORT / CRITERIA_EVIDENCE / DELIVERY.json |
 
 验收标准（买家逐条核对的就是这些）：
 
@@ -23,33 +29,38 @@
 - **#4**（test_assertable）合同台账未导入时返回 PREREQUISITE_MISSING
 - **#5**（test_assertable）40 行虚构样例的预演结果与预期答案文件逐行一致
 
-## 2. 如何运行
+## 2. 如何运行与测试
+
+在项目根目录 `Projects/3087` 下执行（`$PY` 为 Python 解释器，实测 3.13）：
 
 ```bash
-python -m pip install -r requirements.txt
-python -m pytest -q
+PY=E:/ClawHunt_Workspace/Environments/venv-clawhunt/Scripts/python.exe
+PYTHONPATH=.
+PYTHONIOENCODING=utf-8
+$PY -m pytest -q tests
+$PY -m pytest -q solution/tests
 ```
 
-> 所有依赖均为本地纯 Python 包；运行与测试不需要任何网络访问，也不需要真实客户数据。
+- `tests/` —— 五条验收标准，**81 条通过**
+- `solution/tests/` —— 共享件单测，**280 条通过**
+- 无需网络、无需数据库、无需 API key；企业与合同台账均为内存桩件。
 
-## 3. 如何测试
+每条验收标准对应的测试名见 `PLAN.md` 第 5 节；`evidence/CRITERIA_EVIDENCE.md`
+给出「验收标准编号 → 测试节点 → 运行记录条目」的可复核对应关系。
 
-```bash
-python -m pytest -q
-python -m pytest -q tests/test_criteria.py
-```
+## 3. 已知边界（如实）
 
-每条验收标准对应的测试名见 `PLAN.md` 第 5 节；`assemble` 阶段生成的
-`evidence/CRITERIA_EVIDENCE.md` 会给出「验收标准编号 → 测试节点 → 运行记录条目」的可复核对应关系。
-
-## 4. 已知边界
-
-> 下面第一组是需要**逐条落实**的本单专属边界；其余是全局边界，已如实成立。
-
-- 已知边界（本单）：写清接口桩覆盖了哪些外部依赖、哪些场景未实现、哪些阈值没有实测。
-- 已知边界（本单）：写清与源文件格式的已知偏差（例如某列被忽略、某枚举值未收录）。
-- 所有外部系统（CRM、员工目录、合同台账、数据库）均为**接口桩 / mock**，不连接任何真实客户系统。
-- 样例数据全部为**虚构数据**；交付物中不出现客户名称，不含真实个人信息或企业信息。
+- **交付范围只含本单（3087）**：共享套件里 3076（会员名册）/ 2957（迁移核对）的夹具与测试
+  属于别的工单，未随本交付树提供（原件备份在 `Temp/3087_foreign_fixtures_archive/`）。
+- **不声称对接真实系统**：CRM（企业库）、合同台账、数据库均为接口桩 / mock，
+  对接点见 `deliverable/README.md` §5。
+- **不声称覆盖全部真实写法**：单元编码规则链覆盖工单列举的写法与常见变体，
+  真实数据若出现新写法需在 `unit_code_rules.yaml` 加规则（不改 Python）。
+- **计价方式缺失时为启发式推断**：预览中标记 `unit_price_basis_inferred=true`，需人工复核。
+- **未做数据库写入**：`to_target_rows()` 输出待写入的 `lease` 行，落库需接入写入层。
+- **预期答案文件有 5 行与工单正文冲突**：实现按工单执行并显式登记冲突，
+  详见 `deliverable/README.md` §6 与 `HANDOFF.md` §2.1。
+- 样例数据全部为**虚构数据**；不含客户名称、真实个人信息或企业信息。
 - 证据只使用文本 / JSON / 日志，**不使用任何图像类证据**。
-- 未跑过的测试不会出现在证据表里：没有真实证据的验收标准一律标记 `MISSING` 并阻塞交付。
-- 生产环境性能指标（QPS / 并发 / 端到端时延）不在本单交付范围，除非本单明确要求并有实测记录。
+- 未跑过的测试不会出现在证据表里；没有真实证据的验收标准一律标记 `MISSING` 并阻塞交付。
+- 生产环境性能指标（QPS / 并发 / 端到端时延）不在本单交付范围，未做压测。

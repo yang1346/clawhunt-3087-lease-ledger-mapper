@@ -181,6 +181,7 @@ class AmbiguousSourceColumnError(ValueError):
     """Raised by :meth:`StagingMapping.from_headers` when the source is ambiguous."""
 
     def __init__(self, issues: IssueCollector | Iterable[ImportIssue]) -> None:
+        """Validate the status name."""
         self.issues = issues if isinstance(issues, IssueCollector) else IssueCollector(issues)
         super().__init__("源列存在歧义或缺失：" + "；".join(i.message for i in self.issues))
 
@@ -287,6 +288,7 @@ class FieldOutcome:
     issues: tuple[ImportIssue, ...] = ()
 
     def __post_init__(self) -> None:
+        """Reject an unknown status early."""
         if self.status not in STATUSES:
             raise ValueError(f"unknown status {self.status!r}")
 
@@ -647,20 +649,19 @@ def stage(
                         field_issues.append(_stamp(issue, target))
 
             if status in ("empty", "invalid"):
+                # An empty/invalid cell is still handed to the validators so that a
+                # ``required()`` validator (or any validators= list) can speak; the
+                # ``mapping.required`` flag below is de-duplicated against them.
                 for validator in validators.get(target, ()):
                     for issue in validator(index, None):
-                        if issue.code is ImportErrorCode.REQUIRED_EMPTY:
-                            continue
                         field_issues.append(_stamp(issue, target))
 
             if target in mapping.required and status == "empty":
-                field_issues.append(
-                    ImportErrorCode.REQUIRED_EMPTY.to_issue(row=index, field=target, value=raw)
-                )
-            elif target not in mapping.required:
-                field_issues = [
-                    issue for issue in field_issues if issue.code is not ImportErrorCode.REQUIRED_EMPTY
-                ]
+                already = any(issue.code is ImportErrorCode.REQUIRED_EMPTY for issue in field_issues)
+                if not already:
+                    field_issues.append(
+                        ImportErrorCode.REQUIRED_EMPTY.to_issue(row=index, field=target, value=raw)
+                    )
 
             by_field[target][status] = by_field[target].get(status, 0) + 1
             if status == "coerced":

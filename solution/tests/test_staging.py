@@ -312,5 +312,26 @@ class TestCli:
         assert main(["--csv", str(empty), "--group", "member_roster"]) == 2
 
 
+class TestRequiredValidatorDirectly:
+    """``required()`` used as an explicit validator (not only via ``mapping.required``)."""
+
+    def test_required_validator_fires_on_empty(self) -> None:
+        result = stage(
+            [{"名称": " "}],
+            StagingMapping.from_spec({"name": "名称"}),
+            {"name": [required()]},
+        )
+        assert result.issues.count(ImportErrorCode.REQUIRED_EMPTY) == 1
+        assert result.rejected_count == 1
+
+    def test_required_validator_silent_on_value(self) -> None:
+        result = stage(
+            [{"名称": "虚构甲"}],
+            StagingMapping.from_spec({"name": "名称"}),
+            {"name": [required()]},
+        )
+        assert result.issues.count(ImportErrorCode.REQUIRED_EMPTY) == 0
+
+
 def _boom(value: object) -> object:
     raise ValueError(f"无法解析 {value}")

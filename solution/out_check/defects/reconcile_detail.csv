@@ -1,7 +1,0 @@
-﻿code,object_type,site_id,source_id,target_id,field,expected,actual,note
-RECON_DUPLICATE_TARGET,company,site-SH01,S-C06B,00000000-0000-4000-0000-000000000006,,,,"源记录 S-C06B 映射到 2 个目标记录：00000000-0000-4000-0000-000000000006,00000000-0000-4000-0000-000000000006"
-RECON_DUPLICATE_USCC,company,,,00000000-0000-4000-0000-000000000009|00000000-0000-4000-9900-000000000001,uscc,91110108MA01DX3P1Y,2 条未删除企业,信用代码 91110108MA01DX3P1Y 对应 2 个未删除企业（应唯一）
-RECON_ROW_COUNT_MISMATCH,company,site-SH01,,,site_id,7,8,会员企业 行数不一致（site_id=site-SH01：源 7 / 目标 8）
-RECON_ROW_COUNT_MISMATCH,company,site-SH01,,,status,6,7,会员企业 行数不一致（status=ACTIVE：源 6 / 目标 7）
-RECON_ROW_COUNT_MISMATCH,company,site-SH01,,,total,7,8,会员企业 行数不一致（total=(空)：源 7 / 目标 8）
-RECON_COMPANY_UNLINKED,contact,site-SH01,S-P13,00000000-0000-4000-0100-000000000013,company_source_ids,至少 1 家企业,0 家,联系人 S-P13 未关联任何企业
