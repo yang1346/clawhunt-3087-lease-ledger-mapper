@@ -1,0 +1,310 @@
+{
+  "ticket": "3076",
+  "source_file": "member_roster_sample.csv",
+  "row_count": 37,
+  "import_date": "2025-01-15",
+  "rows": [
+    {
+      "row": 1,
+      "company_name_raw": "虚构星海科技有限公司",
+      "company_name_expected": "虚构星海科技有限公司",
+      "notes": [
+        "第一条记录，字段齐全"
+      ],
+      "issues": []
+    },
+    {
+      "row": 2,
+      "company_name_raw": "虚构远山文化传媒有限公司",
+      "company_name_expected": "虚构远山文化传媒有限公司",
+      "notes": [
+        "到期日 2025-06-30 晚于导入日，状态保留「有效」"
+      ],
+      "issues": []
+    },
+    {
+      "row": 3,
+      "company_name_raw": "虚构青禾智能装备有限公司",
+      "company_name_expected": "虚构青禾智能装备有限公司",
+      "notes": [
+        "联系人与手机号均为 2 个，按顺序拆分：陈曦/13800000003，孙悦/13800000004"
+      ],
+      "issues": []
+    },
+    {
+      "row": 4,
+      "company_name_raw": "虚构北辰供应链管理有限公司",
+      "company_name_expected": "虚构北辰供应链管理有限公司",
+      "notes": [
+        "会员状态留空且到期日 2024-11-19 早于导入日 2025-01-15，推导为 expired 且 status_derived=true"
+      ],
+      "issues": [
+        "STATUS_DERIVED"
+      ]
+    },
+    {
+      "row": 5,
+      "company_name_raw": "虚构听澜设计事务所有限公司",
+      "company_name_expected": "虚构听澜设计事务所有限公司",
+      "notes": [
+        "客户经理「不存在的经理」不在员工目录，account_manager_user_id 置空"
+      ],
+      "issues": [
+        "STAFF_UNMATCHED"
+      ]
+    },
+    {
+      "row": 6,
+      "company_name_raw": "虚构云杉教育咨询有限公司",
+      "company_name_expected": "虚构云杉教育咨询有限公司",
+      "notes": [
+        "信用代码留空，自然键回退为企业名称"
+      ],
+      "issues": []
+    },
+    {
+      "row": 7,
+      "company_name_raw": "虚构临川医疗器械有限公司",
+      "company_name_expected": "虚构临川医疗器械有限公司",
+      "notes": [
+        "状态为「已过期」，保留源值"
+      ],
+      "issues": []
+    },
+    {
+      "row": 8,
+      "company_name_raw": "虚构沐阳新能源有限公司",
+      "company_name_expected": "虚构沐阳新能源有限公司",
+      "notes": [
+        "手机号带 +86 国家码，规范化为 13800000009"
+      ],
+      "issues": []
+    },
+    {
+      "row": 9,
+      "company_name_raw": "虚构白鹭餐饮管理有限公司",
+      "company_name_expected": "虚构白鹭餐饮管理有限公司",
+      "notes": [
+        "状态「流失」映射为 churned"
+      ],
+      "issues": []
+    },
+    {
+      "row": 10,
+      "company_name_raw": "虚构鸿声半导体有限公司",
+      "company_name_expected": "虚构鸿声半导体有限公司",
+      "notes": [
+        "状态「预定」不属于会员状态枚举，保持原值并告警"
+      ],
+      "issues": [
+        "VALUE_OUT_OF_RANGE"
+      ]
+    },
+    {
+      "row": 11,
+      "company_name_raw": "虚构合川物流服务有限公司",
+      "company_name_expected": "虚构合川物流服务有限公司",
+      "notes": [
+        "会员状态留空且到期日 2024-12-31 早于导入日，推导为 expired"
+      ],
+      "issues": [
+        "STATUS_DERIVED"
+      ]
+    },
+    {
+      "row": 12,
+      "company_name_raw": "虚构清野生物技术有限公司",
+      "company_name_expected": "虚构清野生物技术有限公司",
+      "notes": [
+        "联系人以分隔符结尾：「马骁/」只有一个真实联系人、一个手机号，不触发拆分告警"
+      ],
+      "issues": []
+    },
+    {
+      "row": 13,
+      "company_name_raw": "虚构知味食品有限公司",
+      "company_name_expected": "虚构知味食品有限公司",
+      "notes": [
+        "企业人数留空，按空值保留"
+      ],
+      "issues": []
+    },
+    {
+      "row": 14,
+      "company_name_raw": "虚构翎羽服饰有限公司",
+      "company_name_expected": "虚构翎羽服饰有限公司",
+      "notes": [],
+      "issues": []
+    },
+    {
+      "row": 15,
+      "company_name_raw": "虚构山海软件服务有限公司",
+      "company_name_expected": "虚构山海软件服务有限公司",
+      "notes": [],
+      "issues": []
+    },
+    {
+      "row": 16,
+      "company_name_raw": "虚构绸缪咨询有限公司",
+      "company_name_expected": "虚构绸缪咨询有限公司",
+      "notes": [
+        "工位号留空"
+      ],
+      "issues": []
+    },
+    {
+      "row": 17,
+      "company_name_raw": "虚构禾丰农业科技有限公司",
+      "company_name_expected": "虚构禾丰农业科技有限公司",
+      "notes": [],
+      "issues": []
+    },
+    {
+      "row": 18,
+      "company_name_raw": "虚构望舒数字营销有限公司",
+      "company_name_expected": "虚构望舒数字营销有限公司",
+      "notes": [
+        "联系人与手机号均为 2 个，按顺序拆分：严雪/13800000020，郑好/13800000021"
+      ],
+      "issues": []
+    },
+    {
+      "row": 19,
+      "company_name_raw": "虚构沧澜水务工程有限公司",
+      "company_name_expected": "虚构沧澜水务工程有限公司",
+      "notes": [
+        "入会日期与到期日期均留空，状态留空但无到期日可推导，按空值保留"
+      ],
+      "issues": []
+    },
+    {
+      "row": 20,
+      "company_name_raw": "虚构拾光会展服务有限公司",
+      "company_name_expected": "虚构拾光会展服务有限公司",
+      "notes": [],
+      "issues": []
+    },
+    {
+      "row": 21,
+      "company_name_raw": "虚构临江机械制造有限公司",
+      "company_name_expected": "虚构临江机械制造有限公司",
+      "notes": [],
+      "issues": []
+    },
+    {
+      "row": 22,
+      "company_name_raw": "虚构慕云建筑设计有限公司",
+      "company_name_expected": "虚构慕云建筑设计有限公司",
+      "notes": [],
+      "issues": []
+    },
+    {
+      "row": 23,
+      "company_name_raw": "虚构沁园环境治理有限公司",
+      "company_name_expected": "虚构沁园环境治理有限公司",
+      "notes": [],
+      "issues": []
+    },
+    {
+      "row": 24,
+      "company_name_raw": "虚构陌上文旅发展有限公司",
+      "company_name_expected": "虚构陌上文旅发展有限公司",
+      "notes": [
+        "信用代码与星海科技重复，但该行本身字段完整，重复由查重函数报告 DUPLICATE_KEY"
+      ],
+      "issues": [
+        "DUPLICATE_KEY"
+      ]
+    },
+    {
+      "row": 25,
+      "company_name_raw": "虚构九章数据科技有限公司",
+      "company_name_expected": "虚构九章数据科技有限公司",
+      "notes": [],
+      "issues": []
+    },
+    {
+      "row": 26,
+      "company_name_raw": "虚构采薇花艺有限公司",
+      "company_name_expected": "虚构采薇花艺有限公司",
+      "notes": [],
+      "issues": []
+    },
+    {
+      "row": 27,
+      "company_name_raw": "虚构棠棣供应链金融有限公司",
+      "company_name_expected": "虚构棠棣供应链金融有限公司",
+      "notes": [],
+      "issues": []
+    },
+    {
+      "row": 28,
+      "company_name_raw": "虚构松间智能机器人有限公司",
+      "company_name_expected": "虚构松间智能机器人有限公司",
+      "notes": [],
+      "issues": []
+    },
+    {
+      "row": 29,
+      "company_name_raw": "虚构宁泊物业服务有限公司",
+      "company_name_expected": "虚构宁泊物业服务有限公司",
+      "notes": [],
+      "issues": []
+    },
+    {
+      "row": 30,
+      "company_name_raw": "虚构鹿鸣教育培训有限公司",
+      "company_name_expected": "虚构鹿鸣教育培训有限公司",
+      "notes": [],
+      "issues": []
+    },
+    {
+      "row": 31,
+      "company_name_raw": "虚构橹声船务代理有限公司",
+      "company_name_expected": "虚构橹声船务代理有限公司",
+      "notes": [],
+      "issues": []
+    },
+    {
+      "row": 32,
+      "company_name_raw": "虚构 appliqué 设计工作室",
+      "company_name_expected": "虚构 appliqué 设计工作室",
+      "notes": [],
+      "issues": []
+    },
+    {
+      "row": 33,
+      "company_name_raw": "虚构麓山健康管理有限公司",
+      "company_name_expected": "虚构麓山健康管理有限公司",
+      "notes": [
+        "工位号留空"
+      ],
+      "issues": []
+    },
+    {
+      "row": 34,
+      "company_name_raw": "虚构澜沧商贸有限公司",
+      "company_name_expected": "虚构澜沧商贸有限公司",
+      "notes": [],
+      "issues": []
+    },
+    {
+      "row": 35,
+      "company_name_raw": "虚构胡杨木业有限公司",
+      "company_name_expected": "虚构胡杨木业有限公司",
+      "notes": [],
+      "issues": []
+    },
+    {
+      "row": 36,
+      "company_name_raw": "虚构扶摇航空服务有限公司",
+      "company_name_expected": "虚构扶摇航空服务有限公司",
+      "notes": [
+        "信用代码校验位不匹配，按无效代码处理，自然键回退为企业名称"
+      ],
+      "issues": [
+        "VALUE_OUT_OF_RANGE"
+      ]
+    }
+  ]
+}

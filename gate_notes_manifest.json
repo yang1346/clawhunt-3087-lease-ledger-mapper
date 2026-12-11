@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "problem_id": 3087,
+  "note": "把「产出的取证笔记」登记在这里，assemble 才会把它当作人工复核类验收标准的证据。每项必须声明由哪条真实运行的测试产出（emitter）与文件本身的 sha256。",
+  "notes": []
+}

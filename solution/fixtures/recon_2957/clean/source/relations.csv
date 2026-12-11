@@ -1,0 +1,13 @@
+source_id,site_id,contact_source_id,company_source_id
+S-R01,site-SH01,S-P01,S-C01
+S-R02,site-SH01,S-P02,S-C02
+S-R03,site-SH01,S-P03,S-C03
+S-R04,site-SH01,S-P04,S-C03
+S-R05,site-SH01,S-P05,S-C04
+S-R06,site-SH01,S-P06,S-C05
+S-R07,site-SZ02,S-P07,S-C06
+S-R08,site-SZ02,S-P08,S-C07
+S-R09,site-SZ02,S-P09,S-C08
+S-R10,site-SH01,S-P10,S-C04
+S-R11,site-SZ02,S-P11,S-C08
+S-R12,site-SZ02,S-P12,S-C07

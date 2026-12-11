@@ -1,0 +1,6 @@
+acceptance_criterion,expectation
+1,README 对照表覆盖 18 个目标字段
+2,第 3 行拆分出 2 个联系人与 2 个手机号且顺序对应
+3,第 4 行与第 11 行状态推导为 expired 且 status_derived=true
+4,第 5 行与第 13 行客户经理记 STAFF_UNMATCHED 且字段为空
+5,36 行预演结果与 member_roster_expected.json 逐行一致

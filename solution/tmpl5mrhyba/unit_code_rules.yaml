@@ -1,0 +1,126 @@
+# =============================================================================
+# 空间单元编码规范化规则（unit_code_rules.yaml）—— ticket 3087
+# -----------------------------------------------------------------------------
+# 规范化（canonical）输出格式：  [B|F]NN-ccNNN
+#
+#     B|F   楼基：F=地上，B=地下
+#     NN    楼层两位：01..99（缺省 01）
+#     -     固定连字符
+#     c     区域字母 1 位（大写；缺省 X）
+#     NNN   编号三位补零（缺省 000）
+#
+# 例：  3楼A5 / 3F-A05 / 三层A05 / F03-A05 / 3层 A 区 5 号  -> F03-A005
+#       负一层B1 / 地下1层B1 / B1层B1                     -> B01-B001
+#
+# 处理流程（顺序固定）：
+#   1) normalize_text：NFKC、全角转半角、去空白、中文标点统一、英文大写
+#   2) aliases：整串别名直接命中（如「前台」）
+#   3) 按 canonical.pattern 做一次「整串抽取」，得到 base / floor / area / serial
+#      四个命名组；任何「补零」「中文数字 → 阿拉伯数字」「大写」的归一都在 Python
+#      侧完成（见 unitcode.py 的 chinese_to_int / DECORATION_RE / AREA_MARKER_RE）。
+#   4) rules：按 order 升序逐条执行「整串改写」规则，每条规则收到当前整串，
+#      返回新整串；某条规则匹配不上则整串原样传给下一条。
+#   5) 全部规则执行完后再次按 canonical.pattern 校验，不匹配返回 UNIT_CODE_INVALID。
+#
+# 规则字段：
+#   order        必填，整数，升序执行；不可重复
+#   name         必填，唯一名称；调用方可按名称单独禁用
+#   stage        unit | floor_and_area | floor | area | serial
+#                 仅作为分组检索标签，执行顺序只由 order 决定
+#   pattern      必填，Python 正则
+#   replacement  必填，re.Pattern.sub 替换式，可用 \g<name>
+#   enabled      false 表示默认关闭
+#   flags        regex 标志名列表，如 [IGNORECASE]
+# =============================================================================
+
+version: 1
+
+canonical:
+  pattern: '^(?P<base>[BF])(?P<floor>\d{2})-(?P<area>[A-Z])(?P<serial>\d{3})$'
+
+display:
+  placeholder_area: X
+  placeholder_serial: '000'
+  max_floor: 99
+
+base_codes:
+  地上: F
+  地下: B
+
+chinese_digits:
+  零: 0
+  一: 1
+  壹: 1
+  二: 2
+  两: 2
+  贰: 2
+  三: 3
+  叁: 3
+  四: 4
+  肆: 4
+  五: 5
+  伍: 5
+  六: 6
+  陆: 6
+  七: 7
+  柒: 7
+  八: 8
+  捌: 8
+  九: 9
+  玖: 9
+
+aliases:
+  前台: F01-X000
+  多功能厅: F01-X900
+  仓储区: F01-S000
+
+# 抽取用的正则：在规则执行之前跑一次，拆成五个命名组
+#   floor  楼基标记：负 / 地下 / B / -（可缺失）
+#   base   显式楼基 F/B（可缺失）
+#   number 楼层数字：阿拉伯或中文（必填）
+#   area   区域字母（可缺失）
+#   serial 单元编号（可缺失）
+# 规则只作用于 "{base}{number}-{area}{serial}" 这个重建后的短串。
+extract:
+  pattern: '^(?P<floor>负|地下|B(?=[0-9])|-)?(?P<base>[BF])?(?P<number>[0-9]{1,2}|[一二两三四五六七八九十壹贰叁肆伍陆柒捌玖]{1,3})(?:楼|层|F)?(?P<area>[A-Za-z])?(?P<serial>[0-9]{1,3})?$'
+
+rules:
+  - order: 10
+    name: strip_decorations
+    enabled: true
+    stage: unit
+    pattern: "(?<!^)[\\s\\-]|[_/\\\\|,.;:!@#$%^&*+=~`()\\[\\]{}<>?\"'、，。；：！？【】《》「」]"
+    replacement: ''
+
+  - order: 20
+    name: floor_cn_prefix
+    enabled: false
+    stage: floor
+    description: >
+      （默认关闭）中文数字楼层前缀的整串改写示例规则。当前实现已在
+      unitcode._normalize_parts 中按 chinese_digits 完成「三层 → 3」「负一层 → 地下1」，
+      此规则仅作为「如何新增一条 YAML 规则」的模板保留，可在本单位启用后覆盖默认行为。
+    pattern: '^(?P<word>负|地下)?(?P<num>[0-9]+)(?:楼|层|F)?-?(?P<area>[A-Z])(?P<serial>[0-9]{1,3})?$'
+    replacement: '\g<word>\g<num>-\g<area>\g<serial>'
+
+  - order: 21
+    name: floor_ascii_prefix
+    enabled: true
+    stage: floor
+    pattern: '^(?P<base>[BF])(?P<num>[0-9]{1,2})-?(?P<area>[A-Z])(?P<serial>[0-9]{1,3})?$'
+    replacement: '\g<base>\g<num>-\g<area>\g<serial>'
+
+  - order: 55
+    name: tower_shorthand
+    enabled: true
+    stage: floor
+    description: 'T3-A5 -> F3-A5'
+    pattern: '^T(?P<n>[0-9]{1,2})-(?P<area>[A-Z])(?P<serial>[0-9]{1,3})$'
+    replacement: 'F\g<n>-\g<area>\g<serial>'
+
+  - order: 60
+    name: canonicalise
+    enabled: true
+    stage: unit
+    pattern: '^(?P<base>[BF])(?P<floor>[0-9]{1,2})-(?P<area>[A-Z])(?P<serial>[0-9]{1,3})?$'
+    replacement: '\g<base>\g<floor>-\g<area>\g<serial>'
