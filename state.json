@@ -7,10 +7,10 @@
   "family": "mapper_reconcile",
   "remaining_hours": 72.0,
   "scaffolded_at": "2026-12-11T17:46:20Z",
-  "assembled_at": "2026-12-11T19:36:00Z",
+  "assembled_at": "2026-12-11T20:47:26Z",
   "gate_ok": true,
   "bundle_emitted": true,
   "missing_criteria": [],
-  "solution_text_len": 3787,
-  "manifest_aggregate_sha256": "f97127610439918b677d9975ab53818d13a35f3a0710db720d5d316ea0991f39"
+  "solution_text_len": 3909,
+  "manifest_aggregate_sha256": "a4373acc59df8eed759cc79cf583e11a5719bc5a840577e7976a7bade8fb771f"
 }

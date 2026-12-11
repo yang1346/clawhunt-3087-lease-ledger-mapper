@@ -101,7 +101,7 @@
 PY=E:/ClawHunt_Workspace/Environments/venv-clawhunt/Scripts/python.exe
 PYTHONPATH=.
 PYTHONIOENCODING=utf-8
-$PY -m pytest -q solution/tests
+$PY -m pytest -q tests
 ```
 - 第一条：五条验收标准共 **81 条**（`tests/`）
 - 第二条：共享件单测共 **280 条**（`solution/tests/`）
