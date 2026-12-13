@@ -4,8 +4,8 @@
 - 阶段：`assembled`
 - 测试命令：`python -m pytest -v --tb=short`
 - 真实执行：运行记录验证 True；解析到 81 个测试节点（通过 81）
-- 交付树文件数：32；聚合哈希：`a4373acc59df8eed759cc79cf583e11a5719bc5a840577e7976a7bade8fb771f`
-- solution_text 长度：3909（允许 50–10000）
+- 交付树文件数：33；聚合哈希：`958bb7f24dab8cc2840fbb6d806e56a5edcfbbc360546e23ebd91b7ea9425774`
+- solution_text 长度：4237（允许 50–10000）
 - 交付包：已生成；质量门禁：True
 
 ## 验收标准 → 证据
@@ -22,7 +22,7 @@
 
 - ⚠️ solution_text 由 assemble 做过占位符清洗（不改动任何事实数字）
 - ⚠️ bundle: attachments 与 assets 都为空：平台只能看到 solution_text，建议至少给一个可读仓库链接
-- ⚠️ 确定性（两次运行一致）: 13 处疑似易变字段出现在随交付文件中（仅警告）
+- ⚠️ 确定性（两次运行一致）: 11 处疑似易变字段出现在随交付文件中（仅警告）
 - ⚠️ API/clawhunt_client.py 没有 `submit` 子命令（已核对）：SUBMIT_COMMAND.txt 因此只给出client.submit_solution 的一次性调用形态与 REST 契约；提交必须人工执行，本工具绝不代为提交
 
 ## 提交

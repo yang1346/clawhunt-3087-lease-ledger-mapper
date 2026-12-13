@@ -1,16 +1,15 @@
 {
   "problem_id": 3087,
   "phase": "assembled",
-  "created_at": "2026-12-11T17:46:20Z",
-  "internal_deadline": "2026-12-13T17:46:20Z",
-  "hard_deadline": "2026-12-14T17:46:20Z",
+  "created_at": "2026-12-12T23:10:28Z",
+  "internal_deadline": "2026-12-14T23:10:28Z",
+  "hard_deadline": "2026-12-15T23:10:28Z",
   "family": "mapper_reconcile",
   "remaining_hours": 72.0,
-  "scaffolded_at": "2026-12-11T17:46:20Z",
-  "assembled_at": "2026-12-11T20:47:26Z",
+  "assembled_at": "2026-12-12T23:43:17Z",
   "gate_ok": true,
   "bundle_emitted": true,
   "missing_criteria": [],
-  "solution_text_len": 3909,
-  "manifest_aggregate_sha256": "a4373acc59df8eed759cc79cf583e11a5719bc5a840577e7976a7bade8fb771f"
+  "solution_text_len": 4237,
+  "manifest_aggregate_sha256": "958bb7f24dab8cc2840fbb6d806e56a5edcfbbc360546e23ebd91b7ea9425774"
 }
